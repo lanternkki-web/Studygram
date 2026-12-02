@@ -79,7 +79,7 @@
   /* ---------- pages ---------- */
   function home() {
     return `<header class="hero"><h1 class="logo">Studygram<span>.</span></h1>
-      <p>คลังความรู้ส่วนตัว — เป้าหมาย MEDSI 🩺 และทุนต่างประเทศ ✈️</p></header>
+      </header>
       <div class="grid subjects">${SUBJECTS.map(s => `<a class="subject ${s.color} ${s.ready ? "" : "soon"}" href="#/${s.ready ? s.id : "s/" + s.id}">
         <div class="sicon">${s.icon}</div><div><b>${s.en}</b><small>${s.th}</small></div>${s.ready ? "" : '<span class="badge">เร็วๆ นี้</span>'}</a>`).join("")}</div>
       <section class="card tiny no-print"><h3>💾 ข้อมูลความคืบหน้า</h3>
