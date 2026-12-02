@@ -100,7 +100,7 @@
     const secs = [
       ["plan", "🗺️", "Study Plan & CEFR", "แผนการเรียน 8 สัปดาห์ + ระดับ CEFR"],
       ["vocab", "📚", "Vocabulary", "B1–C1 decks + Longman 3000 database"],
-      ["grammar", "🧩", "Grammar", "14 บท พร้อมข้อสอบท้ายบท"],
+      ["grammar", "🧩", "Grammar", "14 บท · 66 หัวข้อย่อย + แบบฝึกหัด"],
       ["reading", "📖", "Reading", "5 บทอ่าน B1–C1 + ทักษะการอ่าน"],
       ["listening", "🎧", "Listening", "บทสนทนา ประกาศ เลคเชอร์ + Dictation"],
       ["speaking", "🎙️", "Speaking", "ออกเสียง role-play พูดยาว — เว็บฟังเสียงเราได้"],
@@ -322,16 +322,38 @@
   }
 
   /* ----- grammar ----- */
+  /* compact quiz rows [q, [correct, ...wrong], explanation] → engine format */
+  const toQ = r => Array.isArray(r) ? { q: r[0], o: r[1], a: 0, e: r[2] } : r;
+  const subsOf = id => (window.GRAMMAR_SUBS && window.GRAMMAR_SUBS[id]) || [];
+  const subDone = (id, subs) => subs.filter(s => db.scores["gsub-" + id + "-" + s.id] != null).length;
+
   function grammarHome() {
-    return crumbs([["Home", "#/"], EN, ["Grammar", ""]]) + title("Grammar", "อ่านบทเรียน → ทำข้อสอบท้ายบท") +
-      `<div class="grid sections">${window.GRAMMAR.map((g, n) => `<a class="section" href="#/english/grammar/${g.id}"><span class="chip">${g.level}</span><b>${n + 1}. ${esc(g.title)}</b><small>${esc(g.th)} ${scoreBadge("grammar-" + g.id)}</small></a>`).join("")}</div>`;
+    return crumbs([["Home", "#/"], EN, ["Grammar", ""]]) + title("Grammar", "แต่ละบทแยกเป็นหัวข้อย่อย — อ่านทีละหัวข้อแล้วทำแบบฝึกหัดย่อย") +
+      `<div class="grid sections">${window.GRAMMAR.map((g, n) => { const subs = subsOf(g.id); return `<a class="section" href="#/english/grammar/${g.id}"><span class="chip">${g.level}</span><b>${n + 1}. ${esc(g.title)}</b><small>${esc(g.th)}</small>
+        ${subs.length ? `<div class="bar"><i style="width:${Math.round(subDone(g.id, subs) / subs.length * 100)}%"></i></div><small>หัวข้อย่อย ${subDone(g.id, subs)}/${subs.length} ${scoreBadge("grammar-" + g.id)}</small>` : `<small>${scoreBadge("grammar-" + g.id)}</small>`}</a>`; }).join("")}</div>`;
   }
   function grammarTopic(id) {
     const g = window.GRAMMAR.find(x => x.id === id);
     if (!g) return notFound();
+    const subs = subsOf(id);
     setTimeout(() => runQuiz($("#qz"), g.quiz, "grammar-" + id, { src: "Grammar: " + g.title }));
-    return crumbs([["Home", "#/"], EN, ["Grammar", "#/english/grammar"], [g.title, ""]]) + title(g.title, g.th + " · " + g.level) + printBtn +
-      `<section class="card lesson">${g.html}</section><h2 class="h2 no-print">📝 ข้อสอบท้ายบท ${scoreBadge("grammar-" + id)}</h2><div id="qz" class="no-print"></div>`;
+    return crumbs([["Home", "#/"], EN, ["Grammar", "#/english/grammar"], [g.title, ""]]) + title(g.title, g.th + " · " + g.level) +
+      (subs.length ? `<h2 class="h2">📚 หัวข้อย่อย (เรียนตามลำดับ)</h2><div class="sublist">${subs.map((s, n) => `<a class="subitem" href="#/english/grammar/${id}/${s.id}"><span class="num">${n + 1}</span><span>${esc(s.title)}</span>${scoreBadge("gsub-" + id + "-" + s.id)}</a>`).join("")}</div>` : "") +
+      `<details class="card lesson"${subs.length ? "" : " open"}><summary><b>📄 สรุปภาพรวมทั้งบท</b> ${subs.length ? "(ไว้ทบทวนหลังเรียนครบ)" : ""}</summary>${g.html}</details>` + printBtn +
+      `<h2 class="h2 no-print">📝 ข้อสอบรวมท้ายบท ${scoreBadge("grammar-" + id)}</h2><div id="qz" class="no-print"></div>`;
+  }
+  function grammarSub(id, sid) {
+    const g = window.GRAMMAR.find(x => x.id === id);
+    const subs = subsOf(id); const i = subs.findIndex(s => s.id === sid);
+    if (!g || i < 0) return notFound();
+    const s = subs[i], key = "gsub-" + id + "-" + sid;
+    setTimeout(() => runQuiz($("#qz"), s.quiz.map(toQ), key, { src: g.title + " › " + s.title }));
+    const prev = subs[i - 1], next = subs[i + 1];
+    const nav = `<div class="toolbar subnav no-print">${prev ? `<a class="btn ghost" href="#/english/grammar/${id}/${prev.id}">← ${esc(prev.title)}</a>` : `<a class="btn ghost" href="#/english/grammar/${id}">← กลับหน้าบท</a>`}
+      ${next ? `<a class="btn" href="#/english/grammar/${id}/${next.id}">${esc(next.title)} →</a>` : `<a class="btn" href="#/english/grammar/${id}">ทำข้อสอบรวมท้ายบท →</a>`}</div>`;
+    return crumbs([["Home", "#/"], EN, ["Grammar", "#/english/grammar"], [g.title, "#/english/grammar/" + id], [s.title, ""]]) +
+      title(s.title, `${esc(g.title)} · หัวข้อย่อย ${i + 1}/${subs.length}`) + printBtn +
+      `<section class="card lesson">${s.html}</section><h2 class="h2 no-print">✏️ แบบฝึกหัด ${scoreBadge(key)}</h2><div id="qz" class="no-print"></div>` + nav;
   }
 
   /* ----- reading ----- */
@@ -530,6 +552,7 @@
     setTimeout(() => {
       const pool = [
         ...window.GRAMMAR.flatMap(g => g.quiz.map(q => Object.assign({ t: "Grammar" }, q))),
+        ...Object.values(window.GRAMMAR_SUBS || {}).flat().flatMap(s => s.quiz.map(r => Object.assign({ t: "Grammar" }, toQ(r)))),
         ...window.TRANSITIONS.quiz.map(q => Object.assign({ t: "Transitions" }, q)),
         ...window.SPEAK_QUIZ.map(q => Object.assign({ t: "Speaking" }, q)),
         ...makeVocabQuiz(window.VOCAB_DECKS.flatMap(d => d.words)).map(q => Object.assign(q, { t: "Vocabulary" }))
@@ -569,6 +592,7 @@
     [/^\/english\/transitions$/, transitions],
     [/^\/english\/grammar$/, grammarHome],
     [/^\/english\/grammar\/([\w-]+)$/, grammarTopic],
+    [/^\/english\/grammar\/([\w-]+)\/([\w-]+)$/, grammarSub],
     [/^\/english\/reading$/, readingHome],
     [/^\/english\/reading\/([\w-]+)$/, readingPassage],
     [/^\/english\/listening$/, listeningHome, settingsAfter],
