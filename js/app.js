@@ -100,7 +100,7 @@
     const secs = [
       ["plan", "🗺️", "Study Plan & CEFR", "แผนการเรียน 8 สัปดาห์ + ระดับ CEFR"],
       ["vocab", "📚", "Vocabulary", "B1–C1 decks + Longman 3000 database"],
-      ["grammar", "🧩", "Grammar", "14 บท · 66 หัวข้อย่อย + แบบฝึกหัด"],
+      ["grammar", "🧩", "Grammar", "14 บท · 71 หัวข้อย่อย + แบบฝึกหัด"],
       ["reading", "📖", "Reading", "5 บทอ่าน B1–C1 + ทักษะการอ่าน"],
       ["listening", "🎧", "Listening", "บทสนทนา ประกาศ เลคเชอร์ + Dictation"],
       ["speaking", "🎙️", "Speaking", "ออกเสียง role-play พูดยาว — เว็บฟังเสียงเราได้"],

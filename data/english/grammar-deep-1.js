@@ -4,6 +4,15 @@
 window.GRAMMAR_SUBS = Object.assign(window.GRAMMAR_SUBS || {}, {
 
   pos: [
+    { id: "overview", title: "ภาพรวม 8 ชนิดคำ + วิธีดูว่าเป็นคำชนิดไหน", html: (window.GRAMMAR || []).find(g => g.id === "pos").html,
+      quiz: [
+        ["In \"The nurse spoke [gently]\", the word in [brackets] is a(n) ______.", ["adverb", "adjective", "noun", "verb"], "ขยายกริยา spoke → adverb"],
+        ["In \"Her [kindness] surprised everyone\", the word in [brackets] is a(n) ______.", ["noun", "adjective", "adverb", "verb"], "-ness = noun suffix และเป็นประธาน"],
+        ["Which word is a VERB?", ["strengthen", "strength", "strong", "strongly"], "-en = verb suffix"],
+        ["Which suffix usually makes an ADJECTIVE?", ["-ous", "-ment", "-ly", "-ise"], "-ous → dangerous, famous"],
+        ["In \"She felt [nervous]\", why is 'nervous' correct (not 'nervously')?", ["feel is a linking verb, so it takes an adjective", "nervous is an adverb", "feel always takes a noun", "it comes at the end of the sentence"], "linking verb + adjective"],
+        ["In \"I'll [present] my project tomorrow\", 'present' is a(n) ______.", ["verb", "noun", "adjective", "adverb"], "หลัง will → กริยา (pre-SENT)"]
+      ] },
     { id: "nouns", title: "Nouns: นับได้ / นับไม่ได้ / พหูพจน์", html: `
 <h4>1) Countable vs Uncountable</h4>
 <table class="tbl"><tr><th></th><th>Countable (นับได้)</th><th>Uncountable (นับไม่ได้)</th></tr>
@@ -55,6 +64,34 @@ window.GRAMMAR_SUBS = Object.assign(window.GRAMMAR_SUBS || {}, {
         ["Be careful with the knife! You might cut ______.", ["yourself", "you", "yours", "your"], "ประธานกับกรรมคนเดียวกัน → reflexive"],
         ["The two scientists have never met ______.", ["each other", "themselves", "them", "theirs"], "พบกันและกัน → each other"],
         ["Our results were different from ______.", ["theirs", "their", "them", "they"], "= their results → theirs"]
+      ] },
+    { id: "verbs", title: "Verbs: ชนิดของกริยาและรูปกริยา", html: `
+<h4>1) Main verb vs Auxiliary verb</h4>
+<table class="tbl"><tr><th>ชนิด</th><th>คำ</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>Main verb</b> (กริยาแท้)</td><td>run, study, analyse...</td><td><i>She <b>studies</b> biology.</i></td></tr>
+<tr><td><b>Primary auxiliary</b> (กริยาช่วยหลัก)</td><td>be, do, have</td><td><i>She <b>is</b> studying. · <b>Do</b> you agree? · I <b>have</b> finished.</i></td></tr>
+<tr><td><b>Modal auxiliary</b></td><td>can, could, will, would, shall, should, may, might, must</td><td><i>You <b>should</b> rest.</i> (ตามด้วย V1 เสมอ)</td></tr></table>
+<p class="muted">be / do / have เป็นได้ทั้งกริยาช่วยและกริยาแท้: <i>I <b>have</b> a cat.</i> (แท้) · <i>I <b>have</b> eaten.</i> (ช่วย)</p>
+<h4>2) Transitive vs Intransitive</h4>
+<table class="tbl"><tr><th>Transitive (ต้องมีกรรม)</th><th>Intransitive (ไม่มีกรรม)</th></tr>
+<tr><td><i>She <b>raised</b> her hand.</i> · discuss, describe, reach, enter, affect</td><td><i>Prices <b>rose</b>.</i> · arrive, happen, occur, die, sleep, exist, fall, rise</td></tr></table>
+<p class="note">💡 คู่ที่สับสนบ่อย: <b>raise</b> (ยกบางอย่าง, มีกรรม) / <b>rise</b> (ขึ้นเอง) · <b>lay</b> (วางบางอย่าง) / <b>lie</b> (นอน) · <b>affect</b> (v. ส่งผลต่อ) / <b>effect</b> (n. ผลกระทบ)<br>💡 Intransitive ทำ passive ไม่ได้: ✗ <i>It was happened.</i></p>
+<h4>3) Linking verbs</h4>
+<p>เชื่อมประธานกับคำที่บอกสภาพ (ตามด้วย <b>adjective</b> ไม่ใช่ adverb): <b>be, become, get, seem, appear, look, feel, sound, smell, taste, remain, stay, grow, turn</b></p>
+<p><i>The patient <b>remained stable</b>.</i> · <i>The leaves <b>turned yellow</b>.</i></p>
+<h4>4) รูปกริยา 5 แบบ</h4>
+<table class="tbl"><tr><th>V1 (base)</th><th>V-s</th><th>V2 (past)</th><th>V3 (past participle)</th><th>V-ing</th></tr>
+<tr><td>write</td><td>writes</td><td>wrote</td><td>written</td><td>writing</td></tr>
+<tr><td>study</td><td>studies</td><td>studied</td><td>studied</td><td>studying</td></tr>
+<tr><td>stop</td><td>stops</td><td>stopped</td><td>stopped</td><td>stopping</td></tr></table>
+<p><b>ใช้ V1</b> หลัง modal / to / do-does-did · <b>V3</b> ใน perfect และ passive · <b>V-ing</b> ใน continuous และหลังบุพบท</p>`,
+      quiz: [
+        ["Prices have ______ sharply this year.", ["risen", "raised", "rose", "rised"], "rise (ไม่มีกรรม) → risen"],
+        ["The teacher ______ the issue of cheating in class.", ["raised", "rose", "risen", "rise"], "มีกรรม (the issue) → raise–raised"],
+        ["Lack of sleep can ______ your memory.", ["affect", "effect", "affection", "effective"], "affect = ส่งผลต่อ (กริยา)"],
+        ["Which sentence is correct?", ["The accident occurred at 10 p.m.", "The accident was occurred at 10 p.m.", "The accident occurred the car.", "The accident was occur at 10 p.m."], "occur ไม่มีกรรม ไม่ทำ passive"],
+        ["The soup smells ______.", ["delicious", "deliciously", "delicacy", "deliciousness"], "smell เป็น linking verb → adjective"],
+        ["In \"I [have] finished my essay\", 'have' is a(n) ______.", ["auxiliary verb", "main verb", "modal verb", "linking verb"], "have + V3 → กริยาช่วย"]
       ] },
     { id: "adjectives", title: "Adjectives: ตำแหน่ง, -ed/-ing, ลำดับ", html: `
 <h4>1) ตำแหน่ง</h4>
@@ -126,6 +163,69 @@ window.GRAMMAR_SUBS = Object.assign(window.GRAMMAR_SUBS || {}, {
         ["We discussed ______ for two hours.", ["the problem", "about the problem", "on the problem", "of the problem"], "discuss ไม่ต้องมีบุพบท"],
         ["The team consists ______ five researchers.", ["of", "in", "from", "with"], "consist of"],
         ["There has been a sharp increase ______ the number of cases.", ["in", "of", "on", "at"], "increase in + สิ่งที่เพิ่ม"]
+      ] },
+    { id: "conjunctions", title: "Conjunctions: คำสันธาน 3 ประเภท", html: `
+<p>คำสันธาน <b>เชื่อม</b> คำ วลี หรืออนุประโยคเข้าด้วยกัน — แบ่งเป็น 3 ประเภท</p>
+<table class="tbl"><tr><th>ประเภท</th><th>คำ</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>Coordinating</b> (เชื่อมส่วนที่เท่ากัน)</td><td>for, and, nor, but, or, yet, so (FANBOYS)</td><td><i>I was tired, <b>but</b> I kept going.</i></td></tr>
+<tr><td><b>Subordinating</b> (นำอนุประโยค)</td><td>although, because, since, when, while, if, unless, until, whereas, so that</td><td><i><b>Although</b> I was tired, I kept going.</i></td></tr>
+<tr><td><b>Correlative</b> (มาเป็นคู่)</td><td>both...and, either...or, neither...nor, not only...but also, whether...or</td><td><i><b>Both</b> biology <b>and</b> chemistry are required.</i></td></tr></table>
+<h4>Correlative: โครงสร้างคู่ขนาน</h4>
+<p>สิ่งที่ตามหลังแต่ละคำในคู่ต้องเป็นชนิดเดียวกัน: <i>She is <b>not only</b> <u>clever</u> <b>but also</b> <u>kind</u>.</i> (adj–adj) · ✗ <i>not only clever but also has kindness</i></p>
+<h4>Conjunction ≠ Sentence connector ≠ Preposition</h4>
+<p><i><b>but</b>/<b>although</b> (conjunction) · <b>however</b> (connector, ขึ้นประโยคใหม่) · <b>despite</b> (preposition + noun)</i></p>
+<p class="note">💡 ดูรายละเอียดเชิงลึกเรื่องเครื่องหมายวรรคตอนและการแปลงประโยคได้ในบท <a href="#/english/grammar/connectors">Conjunctions vs Sentence Connectors</a></p>`,
+      quiz: [
+        ["I wanted to go, ______ I was too busy.", ["but", "although", "despite", "however"], "coordinating ขัดแย้ง + comma → but"],
+        ["______ my brother nor I can swim.", ["Neither", "Either", "Both", "Not only"], "คู่ neither...nor"],
+        ["She speaks ______ English and Chinese fluently.", ["both", "either", "neither", "whether"], "คู่ both...and"],
+        ["______ you like it or not, you have to take the test.", ["Whether", "If", "Either", "Unless"], "คู่ whether...or"],
+        ["Which conjunction is SUBORDINATING?", ["because", "and", "but", "or"], "because นำอนุประโยค"],
+        ["The new method is not only faster ______ cheaper.", ["but also", "and also", "or", "nor"], "not only...but also"]
+      ] },
+    { id: "determiners", title: "Determiners: คำนำหน้านาม", html: `
+<p>Determiner วาง <b>หน้าคำนาม</b> เพื่อบอกว่า "อันไหน / ของใคร / เท่าไร" — Longman และ Cambridge จัดเป็นชนิดคำแยก (ตำราไทยบางเล่มรวมกับ adjective)</p>
+<table class="tbl"><tr><th>กลุ่ม</th><th>คำ</th><th>ตัวอย่าง</th></tr>
+<tr><td>Articles</td><td>a, an, the</td><td><i><b>the</b> heart</i></td></tr>
+<tr><td>Demonstratives</td><td>this, that, these, those</td><td><i><b>these</b> results</i></td></tr>
+<tr><td>Possessives</td><td>my, your, his, her, its, our, their</td><td><i><b>our</b> project</i></td></tr>
+<tr><td>Quantifiers</td><td>some, any, many, much, few, little, several, all, both, each, every, no, enough</td><td><i><b>several</b> studies</i></td></tr>
+<tr><td>Numbers</td><td>one, two, first, second</td><td><i><b>the first</b> patient</i></td></tr>
+<tr><td>Question words</td><td>which, what, whose</td><td><i><b>Which</b> book?</i></td></tr></table>
+<h4>จุดที่ออกสอบ</h4>
+<ul><li><b>this/that</b> + เอกพจน์/นับไม่ได้ · <b>these/those</b> + พหูพจน์: <i>this information, these data</i></li>
+<li><b>few / a few</b> (+ นับได้) · <b>little / a little</b> (+ นับไม่ได้): <i><b>a few</b> = มีบ้าง (บวก)</i> · <i><b>few</b> = แทบไม่มี (ลบ)</i> — <i>Few students passed.</i> (แย่) vs <i>A few students passed.</i> (มีบ้าง)</li>
+<li><b>each</b> (ทีละคนแยกกัน, 2 ขึ้นไป) vs <b>every</b> (ทุกคนรวมกัน, 3 ขึ้นไป) — ทั้งคู่ + นามเอกพจน์</li>
+<li><b>some</b> ในประโยคบอกเล่า/ขอ/เสนอ · <b>any</b> ในปฏิเสธ/คำถาม: <i>Would you like <b>some</b> tea?</i> · <i>I don't have <b>any</b> money.</i></li>
+<li>ห้ามใช้ determiner ซ้อนกัน: ✗ <i>the my book</i> → ✓ <i>my book</i> / <i>the book of mine</i></li></ul>`,
+      quiz: [
+        ["I have ______ friends in Japan, so I'm not lonely there.", ["a few", "few", "a little", "little"], "มีบ้าง (บวก) + นับได้ → a few"],
+        ["There's ______ hope of finding survivors now. (แทบไม่มี)", ["little", "a little", "few", "a few"], "แทบไม่มี + นับไม่ได้ → little"],
+        ["______ results are very surprising.", ["These", "This", "That", "A"], "results พหูพจน์ → these"],
+        ["Would you like ______ water?", ["some", "any", "many", "a"], "เสนอ → some"],
+        ["______ student in the class has a laptop. (ทุกคน)", ["Every", "All", "Both", "Many"], "Every + นามเอกพจน์"],
+        ["Which is correct?", ["my new phone", "the my new phone", "my the new phone", "a my new phone"], "ห้ามซ้อน determiner"]
+      ] },
+    { id: "interjections", title: "Interjections: คำอุทาน", html: `
+<p>คำอุทาน แสดง <b>อารมณ์/ปฏิกิริยา</b> มักอยู่ต้นประโยค ตามด้วย ! หรือ , — ใช้ในภาษาพูดและบทสนทนา (ไม่ใช้ในเรียงความทางการ)</p>
+<table class="tbl"><tr><th>คำ</th><th>อารมณ์/การใช้</th><th>ตัวอย่าง</th></tr>
+<tr><td>Wow!</td><td>ประหลาดใจ ทึ่ง</td><td><i>Wow! You got full marks!</i></td></tr>
+<tr><td>Oh! / Oh no!</td><td>ตกใจ / เสียใจ</td><td><i>Oh no, I forgot my homework.</i></td></tr>
+<tr><td>Oops!</td><td>ทำพลาดเล็กน้อย</td><td><i>Oops, I dropped it.</i></td></tr>
+<tr><td>Ouch! / Ow!</td><td>เจ็บ</td><td><i>Ouch! That hurt.</i></td></tr>
+<tr><td>Ugh!</td><td>รังเกียจ/รำคาญ</td><td><i>Ugh, this medicine tastes awful.</i></td></tr>
+<tr><td>Phew!</td><td>โล่งใจ</td><td><i>Phew! I passed.</i></td></tr>
+<tr><td>Hmm</td><td>ลังเล/กำลังคิด</td><td><i>Hmm, I'm not sure.</i></td></tr>
+<tr><td>Well, ...</td><td>เริ่มตอบ/ลังเล</td><td><i>Well, it depends.</i></td></tr>
+<tr><td>Hooray! / Yay!</td><td>ดีใจ</td><td><i>Hooray! We won!</i></td></tr></table>
+<p class="note">💡 ในพาร์ท Speaking, <b>Well, ... / Hmm, ... / Actually, ...</b> ช่วยซื้อเวลาคิดได้อย่างเป็นธรรมชาติ</p>`,
+      quiz: [
+        ["\"______! I just cut my finger.\"", ["Ouch", "Hooray", "Phew", "Wow"], "เจ็บ → Ouch"],
+        ["\"______! I thought I'd failed, but I passed.\"", ["Phew", "Ouch", "Ugh", "Oops"], "โล่งใจ → Phew"],
+        ["\"______, I spilled my coffee.\"", ["Oops", "Hooray", "Phew", "Wow"], "ทำพลาด → Oops"],
+        ["\"______, this medicine tastes horrible.\"", ["Ugh", "Hooray", "Wow", "Phew"], "รังเกียจ → Ugh"],
+        ["Which is NOT appropriate in a formal essay?", ["Wow! The results were amazing.", "The results were remarkable.", "The results exceeded expectations.", "The findings were significant."], "interjection ไม่ใช้ในงานเขียนทางการ"],
+        ["\"Is it a good idea?\" \"______, it depends on the situation.\"", ["Well", "Ouch", "Oops", "Hooray"], "เริ่มตอบ/ลังเล → Well"]
       ] }
   ],
 

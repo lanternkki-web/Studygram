@@ -8,7 +8,7 @@
 | Part | มีอะไรบ้าง |
 |---|---|
 | Vocabulary | 7 decks (B1–C1): Academic Verbs, Nouns & Adjectives, Health & Medicine, Science & Research, Society & Environment, Opinion & Argument, Phrasal Verbs · Flashcards · Quiz · Word Formation · ฐานข้อมูล Longman Communication 3000 (ค้นหา/กรองความถี่ S1–W3) |
-| Grammar | 14 บท แยกเป็น 66 หัวข้อย่อย — ทุกหัวข้อย่อยมีบทเรียนละเอียด + แบบฝึกหัด, ท้ายบทมีข้อสอบรวม |
+| Grammar | 14 บท แยกเป็น 71 หัวข้อย่อย — ทุกหัวข้อย่อยมีบทเรียนละเอียด + แบบฝึกหัด, ท้ายบทมีข้อสอบรวม |
 | Reading | ทักษะการอ่าน 11 หัวข้อ + 5 บทอ่าน B1–C1 พร้อมคำถาม |
 | Listening | บทสนทนา/ประกาศ/เลคเชอร์ (อ่านด้วยเสียงสังเคราะห์) + Dictation |
 | Speaking | Shadowing ออกเสียง (เว็บฟังเสียงเราแล้วให้คะแนน) · Role-play · Long turn 1 นาที · Useful phrases · Quiz |
