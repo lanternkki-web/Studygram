@@ -138,6 +138,41 @@ window.GRAMMAR = [
     ]
   },
   {
+    id: "reduced-relative", title: "Reduced Relative Clauses", th: "การลดรูปอนุประโยคขยายนาม", level: "B2–C1",
+    html: `
+<p>ลดรูป relative clause ได้ <b>เมื่อ who/which/that เป็นประธานของอนุประโยค</b> — ตัด relative pronoun (และ verb to be ถ้ามี) ออก แล้วเปลี่ยนรูปกริยา พบมากในบทความวิชาการและข้อสอบ Reading</p>
+<table class="tbl">
+<tr><th>แบบ</th><th>ประโยคเต็ม</th><th>ลดรูป</th></tr>
+<tr><td><b>1. Active → V-ing</b></td><td>The students <u>who are waiting</u> outside...<br>People <u>who live</u> in cities...</td><td>The students <b>waiting</b> outside...<br>People <b>living</b> in cities...</td></tr>
+<tr><td><b>2. Passive → V3</b></td><td>The drug <u>which was developed</u> in 1928...<br>Samples <u>that are stored</u> at 4°C...</td><td>The drug <b>developed</b> in 1928...<br>Samples <b>stored</b> at 4°C...</td></tr>
+<tr><td><b>3. → to + V</b><br><small>หลัง the first / the last / the only / ขั้นสุด</small></td><td>She was the first woman <u>who won</u> the prize.</td><td>She was the first woman <b>to win</b> the prize.</td></tr>
+<tr><td><b>4. ตัด who/which + be</b><br><small>หน้าคุณศัพท์วลี / บุพบทวลี / คำนาม</small></td><td>Students <u>who are interested in</u> medicine...<br>The book <u>that is on</u> the table...<br>Dr Lee, <u>who is</u> a surgeon, ...</td><td>Students <b>interested in</b> medicine...<br>The book <b>on</b> the table...<br>Dr Lee, <b>a surgeon</b>, ... <small>(appositive)</small></td></tr>
+</table>
+<h4>⚠️ ลดรูปไม่ได้ / ต้องระวัง</h4>
+<ul>
+<li>relative pronoun เป็น <b>กรรม</b> → ไม่ใช่การลดรูปแบบนี้ แต่ "ละ" pronoun ได้เฉยๆ โดยกริยาไม่เปลี่ยน: <i>The book (that) I read...</i> (✗ The book reading...)</li>
+<li>มี <b>whose</b> หรือมีบุพบทนำหน้า (in which, to whom) → ลดรูปไม่ได้</li>
+<li><b>V-ing ใช้ไม่ได้กับเหตุการณ์ที่เกิดครั้งเดียวจบในอดีต</b>: <i>The man <u>who stole</u> my bag was arrested.</i> → ✗ <i>The man stealing my bag was arrested.</i> (V-ing ฟังเหมือนกำลังขโมยอยู่) ให้คงประโยคเต็มไว้</li>
+<li>เลือก V-ing หรือ V3 ให้ดูว่านามนั้น <b>ทำเอง</b> (V-ing) หรือ <b>ถูกทำ</b> (V3): <i>a man <b>holding</b> a box</i> vs <i>a box <b>held</b> by a man</i></li>
+<li>Non-defining ลดรูปได้เหมือนกัน (คง comma ไว้): <i>The Chao Phraya, <b>flowing</b> through Bangkok, ...</i></li>
+</ul>
+<h4>🔎 เทคนิคทำข้อสอบ</h4>
+<ul>
+<li>ถ้าประโยคมี <b>กริยาแท้อยู่แล้ว</b> ช่องว่างหลังคำนามมักต้องเป็น V-ing / V3 (ไม่ใช่กริยาแท้ซ้ำ): <i>The patients ___ (treat) with the new drug <u>recovered</u> faster.</i> → <b>treated</b></li>
+<li>อ่าน Reading: เจอ "นาม + V3" อย่าเพิ่งคิดว่าเป็น past tense ให้ลองเติม <i>which was/were</i> ในใจ</li>
+</ul>`,
+    quiz: [
+      { q: "The woman ______ next to the window is my aunt.", o: ["sits", "sitting", "sat", "to sit"], a: 1, e: "= who is sitting (active) → V-ing" },
+      { q: "Most of the products ______ in this factory are exported.", o: ["making", "made", "make", "are made"], a: 1, e: "= which are made (passive) → V3 ; ประโยคมีกริยาแท้ 'are exported' แล้ว จึงใส่ 'are made' ซ้ำไม่ได้" },
+      { q: "Neil Armstrong was the first person ______ on the Moon.", o: ["walking", "walked", "to walk", "walks"], a: 2, e: "หลัง the first → to + V" },
+      { q: "Patients ______ the new drug reported fewer side effects.", o: ["receiving", "received by", "are receiving", "receive"], a: 0, e: "= who received/were receiving (ผู้ป่วยเป็นผู้รับยา) → V-ing ; ประโยคมีกริยาแท้ reported แล้ว" },
+      { q: "The data ______ in this study came from 20 hospitals.", o: ["using", "used", "uses", "to using"], a: 1, e: "ข้อมูลถูกใช้ (passive) → used" },
+      { q: "Which sentence is a correct reduced relative clause?", o: ["The book reading by students is popular.", "The book read by many students is popular.", "The book whose cover reading is popular.", "The book I reading is popular."], a: 1, e: "หนังสือถูกอ่าน → read (V3) + by" },
+      { q: "Which sentence should NOT be reduced with V-ing?", o: ["The people who live next door are friendly.", "The man who stole my bag was arrested yesterday.", "Students who want to join should register.", "The road that leads to the hospital is closed."], a: 1, e: "ขโมยครั้งเดียวจบในอดีต — ถ้าเปลี่ยนเป็น 'stealing' จะฟังเหมือนกำลังขโมยอยู่ ข้ออื่นเป็นสภาพ/นิสัย ลดรูปได้ (living, wanting, leading)" },
+      { q: "Siriraj Hospital, ______ in 1888, is the oldest hospital in Thailand.", o: ["founding", "founded", "was founded", "to found"], a: 1, e: "= which was founded (non-defining, passive) → founded" }
+    ]
+  },
+  {
     id: "reported", title: "Reported Speech", th: "ประโยคบอกเล่าทางอ้อม", level: "B1–B2",
     html: `
 <p>เมื่อกริยานำเป็นอดีต (said, told, asked) มักถอย tense ไป 1 ขั้น (backshift)</p>

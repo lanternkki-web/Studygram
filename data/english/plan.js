@@ -23,7 +23,7 @@ window.PLAN = {
     ["สัปดาห์ 2", "Subject–Verb Agreement + Articles • Vocab: Academic Verbs (ครึ่งแรก) • Listening: Appointment, Directions"],
     ["สัปดาห์ 3", "Passive Voice + Comparison • Vocab: Academic Verbs (ครึ่งหลัง) • Reading: Advertisement"],
     ["สัปดาห์ 4", "Conditionals + Gerunds & Infinitives • Vocab: Health & Medicine • Speaking: role-play ทั้งหมด • 🧪 Mixed Test รอบที่ 1"],
-    ["สัปดาห์ 5", "Relative Clauses + Reported Speech • Vocab: Nouns & Adjectives • Reading: Antibiotic Resistance"],
+    ["สัปดาห์ 5", "Relative Clauses + Reduced Relative Clauses + Reported Speech • Vocab: Nouns & Adjectives • Reading: Antibiotic Resistance"],
     ["สัปดาห์ 6", "Modals (deduction) + Conjunctions vs Connectors • Vocab: Science & Research, Phrasal Verbs • Listening: Science project"],
     ["สัปดาห์ 7", "Inversion & Emphasis • Vocab: Society, Opinion & Argument • Reading: Phones, Placebo • Listening: Vaccines lecture"],
     ["สัปดาห์ 8", "ทบทวนทุกบท + ทำ Mixed Test ซ้ำจนได้ 85%+ • Speaking: Exam prompts วันละ 1 หัวข้อ"]
