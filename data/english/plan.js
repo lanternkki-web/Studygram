@@ -19,7 +19,7 @@ window.PLAN = {
     ["10 นาที", "ทบทวน 'สมุดข้อผิด' (Mistakes) ในเว็บ"]
   ],
   weeks: [
-    ["สัปดาห์ 1", "Tenses + Transitions (ของเราเอง) • Reading: Why Teenagers Need More Sleep • Pronunciation: th / v-w"],
+    ["สัปดาห์ 1", "Parts of Speech + Tenses + Transitions (ของเราเอง) • Reading: Why Teenagers Need More Sleep • Pronunciation: th / v-w"],
     ["สัปดาห์ 2", "Subject–Verb Agreement + Articles • Vocab: Academic Verbs (ครึ่งแรก) • Listening: Appointment, Directions"],
     ["สัปดาห์ 3", "Passive Voice + Comparison • Vocab: Academic Verbs (ครึ่งหลัง) • Reading: Advertisement"],
     ["สัปดาห์ 4", "Conditionals + Gerunds & Infinitives • Vocab: Health & Medicine • Speaking: role-play ทั้งหมด • 🧪 Mixed Test รอบที่ 1"],

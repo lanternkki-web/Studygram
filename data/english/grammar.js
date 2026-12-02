@@ -3,6 +3,65 @@
 
 window.GRAMMAR = [
   {
+    id: "pos", title: "Parts of Speech", th: "ชนิดของคำ (พื้นฐานของทุกบท)", level: "A2–B2",
+    html: `
+<p>รู้ชนิดของคำ = รู้ว่าคำนั้น <b>วางตรงไหนในประโยคได้</b> และ <b>ต้องเติม suffix อะไร</b> — เป็นพื้นฐานของข้อสอบ Word Formation และ Error Identification</p>
+<table class="tbl">
+<tr><th>ชนิด</th><th>หน้าที่</th><th>ตัวอย่าง</th></tr>
+<tr><td><b>Noun</b> (n.) คำนาม</td><td>ชื่อคน สัตว์ สิ่งของ สถานที่ ความคิด</td><td>doctor, Bangkok, cell, <i>health</i>, <i>knowledge</i></td></tr>
+<tr><td><b>Pronoun</b> (pron.) คำสรรพนาม</td><td>ใช้แทนคำนาม</td><td>I, she, them, mine, itself, who, this</td></tr>
+<tr><td><b>Verb</b> (v.) คำกริยา</td><td>แสดงการกระทำหรือสภาพ</td><td>run, analyse, become, <i>be</i>, <i>seem</i></td></tr>
+<tr><td><b>Adjective</b> (adj.) คุณศัพท์</td><td>ขยายคำนาม/สรรพนาม</td><td>chronic, reliable, <i>healthy</i></td></tr>
+<tr><td><b>Adverb</b> (adv.) กริยาวิเศษณ์</td><td>ขยายกริยา คุณศัพท์ adverb อื่น หรือทั้งประโยค</td><td>quickly, very, often, <i>however</i></td></tr>
+<tr><td><b>Preposition</b> (prep.) บุพบท</td><td>บอกความสัมพันธ์ (ที่ เวลา ทิศทาง) — ตามด้วยนาม/V-ing</td><td>in, on, at, of, despite, because of</td></tr>
+<tr><td><b>Conjunction</b> (conj.) สันธาน</td><td>เชื่อมคำ วลี หรืออนุประโยค</td><td>and, but, because, although, while</td></tr>
+<tr><td><b>Interjection</b> (interj.) อุทาน</td><td>แสดงอารมณ์</td><td>Wow!, Oh!, Oops!</td></tr>
+</table>
+<p class="muted">พจนานุกรมสมัยใหม่ (รวม Longman และ Cambridge) แยก <b>Determiner</b> (a, an, the, this, some, every, my) ออกมาเป็นอีกชนิด — ในตำราไทยบางเล่มนับรวมไว้กับ adjective</p>
+
+<h4>📍 ตำแหน่งในประโยค (ใช้เดาชนิดคำในข้อสอบ)</h4>
+<ul>
+<li><b>Noun</b>: หลัง a/an/the, this, my/his, some ; หลังบุพบท ; เป็นประธาน/กรรม — <i>the <b>development</b> of..., in <b>addition</b></i></li>
+<li><b>Adjective</b>: หน้าคำนาม — <i>a <b>serious</b> problem</i> ; หลัง linking verbs (<b>be, become, seem, look, feel, sound, taste, smell, appear, remain, get</b>) — <i>The soup tastes <b>good</b>.</i> (✗ tastes well)</li>
+<li><b>Adverb</b>: ขยายกริยา — <i>She speaks <b>clearly</b>.</i> ; หน้าคุณศัพท์ — <i><b>extremely</b> important</i> ; ต้นประโยค — <i><b>Fortunately</b>, ...</i></li>
+<li><b>Verb</b>: หลังประธาน ; หลัง to / modal (to <b>analyse</b>, can <b>improve</b>)</li>
+</ul>
+
+<h4>🔤 Suffix บอกชนิดคำ</h4>
+<table class="tbl">
+<tr><th>ชนิด</th><th>Suffix ที่พบบ่อย</th><th>ตัวอย่าง</th></tr>
+<tr><td>Noun</td><td>-tion/-sion, -ment, -ness, -ity, -ance/-ence, -ship, -ism, -er/-or/-ist (คน)</td><td>infection, treatment, illness, ability, importance, relationship, scientist</td></tr>
+<tr><td>Adjective</td><td>-ful, -less, -ous, -ive, -al, -able/-ible, -ic, -y</td><td>harmful, useless, dangerous, effective, medical, reliable, toxic, healthy</td></tr>
+<tr><td>Verb</td><td>-ise/-ize, -ify, -en, -ate</td><td>minimise, simplify, weaken, activate</td></tr>
+<tr><td>Adverb</td><td>-ly (adj + ly)</td><td>rapidly, significantly</td></tr>
+</table>
+
+<h4>⚠️ กับดักที่ออกสอบบ่อย</h4>
+<ul>
+<li><b>ลงท้าย -ly แต่เป็น adjective</b>: friendly, lovely, lonely, likely, costly, elderly, lively — <i>a <b>friendly</b> nurse</i> (ถ้าจะใช้เป็น adverb: <i>in a friendly way</i>)</li>
+<li><b>Adjective = Adverb รูปเดียวกัน</b>: fast, hard, late, early, daily — <i>He works <b>hard</b>.</i></li>
+<li><b>-ly แล้วความหมายเปลี่ยน</b>: hardly = แทบจะไม่, lately = เร็วๆ นี้, nearly = เกือบ — <i>I <b>hardly</b> slept.</i> (แทบไม่ได้นอน)</li>
+<li><b>good</b> (adj) vs <b>well</b> (adv) — <i>She is a <b>good</b> student. She studies <b>well</b>.</i> (แต่ <i>I feel well</i> = สุขภาพดี — well เป็น adj ได้ในความหมายนี้)</li>
+<li><b>คำเดียวหลายชนิด</b>: <i>I <b>work</b> (v) here. / My <b>work</b> (n) is hard.</i> ; <i>a <b>present</b> (n, PRE-sent)</i> vs <i>to <b>present</b> (v, pre-SENT)</i></li>
+</ul>
+
+<h4>🎨 ลำดับคุณศัพท์หลายตัว (B2)</h4>
+<p><b>Opinion → Size → Age → Shape → Colour → Origin → Material → Purpose</b> + noun<br>
+<i>a <b>beautiful small old round</b> table</i> · <i>a <b>lovely red Thai silk</b> scarf</i> · <i>a <b>new white sleeping</b> bag</i></p>`,
+    quiz: [
+      { q: "She explained the results very ______.", o: ["clear", "clearly", "clarity", "clarify"], a: 1, e: "ขยายกริยา explained → adverb" },
+      { q: "The patient's condition improved ______ after the surgery.", o: ["significant", "significance", "significantly", "signify"], a: 2, e: "ขยายกริยา improved → adverb" },
+      { q: "The ______ of the new vaccine surprised scientists.", o: ["effective", "effectively", "effectiveness", "effect on"], a: 2, e: "หลัง The ... of ต้องเป็นคำนาม → effectiveness" },
+      { q: "This medicine tastes ______.", o: ["bitter", "bitterly", "bitterness", "embitter"], a: 0, e: "taste เป็น linking verb → ตามด้วย adjective" },
+      { q: "Which word is an ADJECTIVE?", o: ["quickly", "friendly", "carefully", "slowly"], a: 1, e: "friendly ลงท้าย -ly แต่เป็นคุณศัพท์ (a friendly person)" },
+      { q: "In \"He runs fast\", the word \"fast\" is a(n) ______.", o: ["noun", "verb", "adjective", "adverb"], a: 3, e: "ขยายกริยา runs → adverb (fast ใช้รูปเดียวกันทั้ง adj และ adv)" },
+      { q: "\"I hardly slept last night\" means ______.", o: ["I slept very well.", "I almost didn't sleep.", "I slept for a long time.", "I worked hard all night."], a: 1, e: "hardly = แทบจะไม่ (ไม่ได้แปลว่า อย่างหนัก)" },
+      { q: "Choose the correct order: a ______ table.", o: ["wooden beautiful round", "beautiful round wooden", "round wooden beautiful", "beautiful wooden round"], a: 1, e: "Opinion (beautiful) → Shape (round) → Material (wooden)" },
+      { q: "Researchers want to ______ the risk of infection.", o: ["minimal", "minimise", "minimum", "minimally"], a: 1, e: "หลัง to ต้องเป็นกริยา → minimise (-ise = verb suffix)" },
+      { q: "In \"Wow! That's amazing!\", \"Wow\" is a(n) ______.", o: ["interjection", "adverb", "conjunction", "pronoun"], a: 0, e: "คำอุทานแสดงอารมณ์ → interjection" }
+    ]
+  },
+  {
     id: "tenses", title: "Tenses (12 Tenses)", th: "กาลทั้ง 12", level: "A2–B2",
     html: `
 <p>Tense บอก <b>เวลา</b> (Present / Past / Future) และ <b>ลักษณะ</b> ของการกระทำ (Simple / Continuous / Perfect / Perfect Continuous) → 3 × 4 = 12 รูป</p>
