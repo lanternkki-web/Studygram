@@ -108,7 +108,7 @@
       ["test", "📝", "Mixed Test", "สุ่มข้อสอบรวมทุกพาร์ท"],
       ["mistakes", "📒", "สมุดข้อผิด", `ข้อที่เคยตอบผิด (${db.mistakes.length})`]
     ];
-    return crumbs([["Home", "#/"], ["English", ""]]) + title("English", "ภาษาอังกฤษ — เป้าหมาย CEFR B2+") +
+    return crumbs([["Home", "#/"], ["English", ""]]) + title("English") +
       `<div class="grid sections">${secs.map(s => `<a class="section" href="#/english/${s[0]}"><span class="sicon">${s[1]}</span><b>${s[2]}</b><small>${esc(s[3])}</small></a>`).join("")}</div>` +
       settingsBox();
   }
